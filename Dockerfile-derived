@@ -1,0 +1,22 @@
+# Example of a dockerfile to use in devcontainers
+FROM base-image-example
+
+
+# derived entrypoint script
+COPY derived-entrypoint.sh /usr/local/bin/derived-entrypoint.sh
+
+# locally generated user UID/GID settings
+COPY .dev-user-id /etc/.dev-user-id
+
+USER root
+WORKDIR /
+
+RUN chmod +x /usr/local/bin/derived-entrypoint.sh
+
+USER root
+
+WORKDIR /workspace
+SHELL ["/usr/bin/bash", "-c"]
+ENV HOME="/home/${DKR_USER_NAME}"
+ENTRYPOINT ["/usr/local/bin/derived-entrypoint.sh"]
+CMD ["sleep", "infinity"]

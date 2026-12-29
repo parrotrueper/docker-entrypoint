@@ -1,0 +1,11 @@
+{
+    "name": "Example handling UID and GID other than 1000",
+    "updateRemoteUserUID": false,
+    "overrideCommand": false,
+    "build": {
+    "dockerfile": "${localWorkspaceFolder}/Dockerfile-derived"
+  },
+  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind,consistency=cached",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "rabbit"
+}
